@@ -1,5 +1,7 @@
-# Nginx + PHP + MariaDB + phpMyAdmin Ubuntu安裝教學
-
+# Nginx + PHP + MariaDB + phpMyAdmin 安裝教學
+* 硬體:
+	* Raspberry Pi 3B
+	* microSD 32 GB
 
 
 安裝教學流程（全程都需要以管理員身分執行）：
