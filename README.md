@@ -40,13 +40,13 @@ service nginx status
 
 # 2. PHP
 ## 2.1 安裝PHP套件
-## 2.1.1. 安裝PHP預設版本常用套件：
+* 安裝PHP預設版本常用套件 (安裝時為 8.4)：
 
 ```bash
 apt install php-fpm php-mysql php-curl -y
 ```
 
-如需指定版本的PHP，也可指定版本安裝：
+* 如需指定版本的PHP，也可指定版本安裝：
 
 ```bash
 apt install software-properties-common
@@ -56,31 +56,36 @@ apt update
 apt install php7.4-fpm php7.4-mysql php7.4-curl php7.4-dom php7.4-mbstring -y
 ```
 
-更改config檔案，至 `/etc/php/{版本代號，如7.4}/fpm` 下修改`php.ini`
+## 2.2. 更改 config 檔案
+* 至 `/etc/php/{版本代號，如7.4}/fpm` 下修改 `php.ini`
 
 ```bash
 nano /etc/php/7.4/fpm/php.ini
 ```
 
-使用F6搜尋，找到 `cgi.fix_pathinfo`，將comment移除並修改為`cgi.fix_pathinfo=0`
-
+* 使用 [F6] 搜尋，找到 `cgi.fix_pathinfo`，將 #comment 移除並修改為 `cgi.fix_pathinfo=0`
 ```
 cgi.fix_pathinfo=0
 ```
+* 原設定值為
+```text
+#cgi.fix_pathinfo=1`
+```
 
-#### 2.2 測試PHP
+## 2.3 測試PHP
 
-修改nginx的預設router，至`/etc/nginx/sites-available`目錄，修改`default`檔案：
+### 2.3.1. 修改 nginx 的預設 router
+1. 至 `/etc/nginx/sites-available` 目錄，修改`default`檔案：
 
 ```bash
 nano /etc/nginx/sites-available/default
 ```
-在`server { } `中修改`index`：
+2. 在`server { } `中修改`index`：
 ```nginx
         #新增index.php
         index index.php index.html index.htm index.nginx-debian.html;
 ```
-在`server { } `中新增一組`location`：
+3. 在`server { } `中新增一組`location`：
 ```nginx
         #新增php對應router，注意(/run/php/php7.4-fpm.sock)版本代號要與安裝的PHP版本相符
         location ~ \.php$ {
@@ -89,39 +94,43 @@ nano /etc/nginx/sites-available/default
         }
 ```
 
-檢查nginx語法是否有錯誤：
+4. 檢查nginx語法是否有錯誤：
 ```bash
 nginx -t
 ```
 若語法正確將會回傳類似如下回應：
-
+```text
 *nginx: the configuration file /etc/nginx/nginx.conf syntax is ok*
-
 *nginx: configuration file /etc/nginx/nginx.conf test is successful*
+```
 
-
-在`/var/www/html`中，新增一個`index.php`測試檔案：
+### 2.3.2. 在`/var/www/html`中，新增一個`index.php`測試檔案：
+1. 建檔 
 ```bash
 nano /var/www/html/index.php
 ```
-
+2. 檔案內容
 ```php
 <?php
     echo phpinfo();
     exit();
 ```
+### 2.3.3. 此時重新整理網站，將會看到PHP版本資訊。
+* 若失敗、首頁仍是 nginx, 就重新啟動 nginx, 使新設定生效
+``` bash
+sudo service nginx restart
+```
+* 執行完沒任何提示, 稍待一會、服務重啟後, 就應該OK 了
 
-此時重新整理網站，將會看到PHP版本資訊。
-
-#### 2.3. 安裝Composer套件
-
+## 2.4. 在 php 安裝Composer套件
+1. 
 ```bash
 php -r "copy('https://getcomposer.org/installer', '/tmp/composer-setup.php');"
 sudo php /tmp/composer-setup.php --install-dir=/usr/bin --filename=composer
 rm /tmp/composer-setup.php
 ```
 
-檢查Composer安裝版本：
+2. 檢查Composer版本, 確認安裝成功：
 ```bash
 composer -V
 ```
