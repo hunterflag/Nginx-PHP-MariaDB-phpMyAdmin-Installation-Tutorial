@@ -168,19 +168,18 @@ service mysqld status
 service mariadb status
 ```
 * cli 工具也不是 mysql, 而是 mariadb
-* mysqld 對應 mariadbd
 
 ## 3.2. 執行MySQL安全安裝
 
 1. 在安裝mariaDB套件後必須執行`mysql_secure_installation`指令才能正常使用：
-	* mysql-secure-installation 對應 mariadb-secure-installation
 ```bash
 mysql_secure_installation
 ```
+* mysql-secure-installation 對應 mariadb-secure-installation
 
 
 2.  依照安裝步驟安裝即可。
-	* 
+	* 此處應設定 MariaDB 預設 'root'@'localhost' 帳號的密碼 
 
 
 ## 3.3. 新增MariaDB使用者供外部使用
@@ -191,6 +190,7 @@ mysql_secure_installation
 ```bash
 mysql -u root -p
 ```
+* mysqld 對應 mariadbd
 新增一個帳號為`tutorial`，登入位置為`%`(皆可登入)，密碼為`tutorial2020`的使用者（自行替換帳號密碼與登入位置）：
 ```sql
 CREATE USER 'tutorial'@'%' IDENTIFIED BY 'tutorial2020';
