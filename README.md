@@ -2,49 +2,45 @@
 * 硬體:
 	* Raspberry Pi 3B
 	* microSD 32 GB
+* OS: RaspBian (Debian family)
 
-
-安裝教學流程（全程都需要以管理員身分執行）：
+* 安裝教學流程
   - Nginx
   - PHP
   - MariaDB
   - phpMyAdmin
   - 優化
+* 全程都需要以管理員身分執行
 
-
-
-
-### 1. Nginx
-
-#### 1.1. 更新apt
-使用管理員權限，更新apt：
-
+# 0. 更新 apt
+## 0.1. 啟用 管理員權限
 ```bash
 sudo -s
+```
+## 0.2. 更新apt：
+```bash
 apt update
 apt upgrade -y
 ```
 
-#### 1.2. 安裝nginx套件
+# 1. Nginx
+## 1.2. 安裝nginx套件
 執行指令安裝nginx：
 
 ```bash
 apt install nginx -y
 ```
 
-查看nginx service是否執行
-
+## 1.2. 查看nginx service是否執行
 ```bash
 service nginx status
 ```
+* 此時連線到這台伺服器，將會看到 *Welcome to nginx!* 字樣
 
-此時連線到這台伺服器，將會看到 *Welcome to nginx!* 字樣
 
-
-### 2. PHP
-
-#### 2.1 安裝PHP套件
-安裝PHP預設版本常用套件：
+# 2. PHP
+## 2.1 安裝PHP套件
+## 2.1.1. 安裝PHP預設版本常用套件：
 
 ```bash
 apt install php-fpm php-mysql php-curl -y
