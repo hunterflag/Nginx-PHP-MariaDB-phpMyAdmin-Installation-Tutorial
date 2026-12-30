@@ -135,16 +135,16 @@ rm /tmp/composer-setup.php
 composer -V
 ```
 
-### 3. MariaDB
+# 3. MariaDB
 
-#### 3.1. 安裝MariaDB套件
-直接安裝MariaDB：
+## 3.1. 安裝MariaDB套件
+### 3.1.1.  直接安裝MariaDB：
 
 ```bash
 apt install mariadb-server -y
 ```
 
-或是指定版本安裝，可由MariaDB官方網站查看如何安裝：
+* 或是指定版本安裝，可由MariaDB官方網站查看如何安裝：
 https://downloads.mariadb.org/mariadb/repositories/#mirror=nodesdirect 
 
 此教學以Ubuntu 18.04 LTS搭配MariaDB 10.4為例：
@@ -159,21 +159,31 @@ apt update
 apt install mariadb-server
 ```
 
-檢查套件是否正常開啟：
+### 3.1.2. 檢查套件是否正常開啟：
 ```bash
 service mysqld status
 ```
+* 新版 MariaDB 不再當 MySQL 的影子, 已經改了名字
+```bash
+service mariadb status
+```
+* cli 工具也不是 mysql, 而是 mariadb
+* mysqld 對應 mariadbd
 
-#### 3.2. 執行MySQL安全安裝
+## 3.2. 執行MySQL安全安裝
 
-在安裝mariaDB套件後必須執行`mysql_secure_installation`指令才能正常使用：
-
+1. 在安裝mariaDB套件後必須執行`mysql_secure_installation`指令才能正常使用：
+	* mysql-secure-installation 對應 mariadb-secure-installation
 ```bash
 mysql_secure_installation
 ```
-依照安裝步驟安裝即可。
 
-#### 3.3. 新增MariaDB使用者供外部使用
+
+2.  依照安裝步驟安裝即可。
+	* 
+
+
+## 3.3. 新增MariaDB使用者供外部使用
 
 一般來說root使用者並不會開放非localhost連線使用，若您需要使用phpMyAdmin或是MySQL Workbench等圖形化介面登入，必須新增外部使用者。
 
